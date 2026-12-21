@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster Pro - Visual Learning Revolution</title>
+    
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="src/styles/main.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    <link rel="stylesheet" href="src/styles/responsive.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <h1>StudyMaster Pro</h1>
+        <p>Transform your PDFs and notes into an interactive visual learning experience</p>
+    </header>
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+        <div class="upload-container" id="uploadContainer">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Drop your study materials here</h3>
+            <p>Upload PDF or TXT files containing questions and answers</p>
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.txt" multiple>
+            <button class="upload-button" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-plus"></i> Choose Files
+            </button>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Q&A Container -->
+    <div class="qa-container" id="qaContainer">
+        <!-- Statistics -->
+        <div class="qa-stats" id="qaStats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-number" id="totalQuestions">0</div>
+                <div class="stat-label">Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="studyProgress">0%</div>
+                <div class="stat-label">Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="timeSpent">0m</div>
+                <div class="stat-label">Study Time</div>
+            </div>
+        </div>
+        
+        <!-- Search Bar -->
+        <div class="search-container" id="searchContainer" style="display: none;">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search questions..." class="search-input">
+                <button class="search-clear" id="searchClear" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Q&A Cards -->
+        <div id="qaCards"></div>
+    </div>
+
+    <!-- Study Controls -->
+    <div class="study-controls">
+        <button class="control-btn" id="expandAllBtn" title="Expand All (Ctrl+E)">
+            <i class="fas fa-expand-arrows-alt"></i>
+        </button>
+        <button class="control-btn" id="collapseAllBtn" title="Collapse All (Ctrl+C)">
+            <i class="fas fa-compress-arrows-alt"></i>
+        </button>
+        <button class="control-btn" id="randomQuestionBtn" title="Random Question (Ctrl+R)">
+            <i class="fas fa-random"></i>
+        </button>
+        <button class="control-btn" id="searchBtn" title="Search">
+            <i class="fas fa-search"></i>
+        </button>
+        <button class="control-btn" id="exportBtn" title="Export Notes">
+            <i class="fas fa-download"></i>
+        </button>
+        <button class="control-btn" id="darkModeBtn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage"></div>
+
+    <!-- Custom Scripts -->
+    <script src="src/utils/pdfUtils.js"></script>
+    <script src="src/utils/parser.js"></script>
+    <script src="src/utils/keyboardShortcuts.js"></script>
+    <script src="src/components/fileUpload.js"></script>
+    <script src="src/components/qaCards.js"></script>
+    <script src="src/components/studyControls.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html> 

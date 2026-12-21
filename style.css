@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMaster Pro - Visual Learning Revolution</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --background: #0f0f23;
+            --surface: #1a1a3e;
+            --surface-light: #252547;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: rgba(99, 102, 241, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #252547 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 60%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.3)); }
+            to { filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.5)); }
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .upload-container {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--primary), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .upload-container:hover::before {
+            opacity: 0.1;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        .upload-container:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-light);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: 200px 0; }
+        }
+
+        /* Q&A Container */
+        .qa-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .qa-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Q&A Cards */
+        .qa-card {
+            background: var(--surface);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .qa-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .qa-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .question-header {
+            padding: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .question-header:hover {
+            background: var(--surface-light);
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .expand-icon {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        .answer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: var(--surface-light);
+        }
+
+        .answer-content.expanded {
+            max-height: 2000px;
+            border-top: 1px solid var(--border);
+        }
+
+        .answer-inner {
+            padding: 2rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .answer-inner h1, .answer-inner h2, .answer-inner h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .answer-inner ul, .answer-inner ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        .answer-inner li {
+            margin: 0.5rem 0;
+        }
+
+        .answer-inner strong {
+            color: var(--accent);
+        }
+
+        .answer-inner em {
+            color: var(--secondary);
+        }
+
+        /* Code Blocks */
+        .answer-inner pre {
+            background: #1e293b !important;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .answer-inner code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .answer-inner :not(pre) > code {
+            background: var(--surface);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        /* Study Mode Controls */
+        .study-controls {
+            position: fixed;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .control-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1rem;
+            }
+
+            .upload-container {
+                padding: 2rem 1rem;
+            }
+
+            .qa-stats {
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1rem;
+                min-width: 120px;
+            }
+
+            .question-header {
+                padding: 1.5rem;
+            }
+
+            .answer-inner {
+                padding: 1.5rem;
+            }
+
+            .study-controls {
+                right: 1rem;
+            }
+
+            .control-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <header class="header">
+        <h1>StudyMaster Pro</h1>
+        <p>Transform your PDFs and notes into an interactive visual learning experience</p>
+    </header>
+
+    <div class="upload-section">
+        <div class="upload-container" id="uploadContainer">
+            <div class="upload-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <h3>Drop your study materials here</h3>
+            <p>Upload PDF or TXT files containing questions and answers</p>
+            <input type="file" id="fileInput" class="file-input" accept=".pdf,.txt" multiple>
+            <button class="upload-button" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-plus"></i> Choose Files
+            </button>
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container" id="qaContainer">
+        <div class="qa-stats" id="qaStats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-number" id="totalQuestions">0</div>
+                <div class="stat-label">Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="studyProgress">0%</div>
+                <div class="stat-label">Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="timeSpent">0m</div>
+                <div class="stat-label">Study Time</div>
+            </div>
+        </div>
+        <div id="qaCards"></div>
+    </div>
+
+    <div class="study-controls">
+        <button class="control-btn" id="expandAllBtn" title="Expand All">
+            <i class="fas fa-expand-arrows-alt"></i>
+        </button>
+        <button class="control-btn" id="collapseAllBtn" title="Collapse All">
+            <i class="fas fa-compress-arrows-alt"></i>
+        </button>
+        <button class="control-btn" id="randomQuestionBtn" title="Random Question">
+            <i class="fas fa-random"></i>
+        </button>
+        <button class="control-btn" id="darkModeBtn" title="Toggle Theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <script>
+        // Initialize PDF.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+
+        // Global variables
+        let qaData = [];
+        let studyStartTime = Date.now();
+        let viewedQuestions = new Set();
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventListeners();
+            startTimer();
+        });
+
+        function initializeEventListeners() {
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+            document.getElementById('expandAllBtn').addEventListener('click', expandAll);
+            document.getElementById('collapseAllBtn').addEventListener('click', collapseAll);
+            document.getElementById('randomQuestionBtn').addEventListener('click', showRandomQuestion);
+            
+            // Drag and drop
+            const uploadContainer = document.getElementById('uploadContainer');
+            uploadContainer.addEventListener('dragover', handleDragOver);
+            uploadContainer.addEventListener('drop', handleDrop);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = 'var(--primary)';
+            e.currentTarget.style.background = 'var(--surface-light)';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.style.borderColor = 'var(--border)';
+            e.currentTarget.style.background = 'var(--surface)';
+            
+            const files = Array.from(e.dataTransfer.files);
+            processFiles(files);
+        }
+
+        async function handleFileSelect(event) {
+            const files = Array.from(event.target.files);
+            await processFiles(files);
+        }
+
+        async function processFiles(files) {
+            if (files.length === 0) return;
+
+            showProgress();
+            let allText = '';
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                updateProgress((i / files.length) * 100, `Processing ${file.name}...`);
+
+                try {
+                    let text = '';
+                    if (file.type === 'application/pdf') {
+                        text = await extractTextFromPDF(file);
+                    } else {
+                        text = await file.text();
+                    }
+                    allText += `\n\n=== ${file.name} ===\n\n${text}`;
+                } catch (error) {
+                    console.error('Error processing file:', file.name, error);
+                }
+            }
+
+            updateProgress(100, 'Parsing Q&A pairs...');
+            
+            setTimeout(() => {
+                qaData = parseQAPairs(allText);
+                displayQAPairs(qaData);
+                hideProgress();
+                showSuccess(`Successfully processed ${files.length} file(s) and found ${qaData.length} Q&A pairs!`);
+            }, 500);
+        }
+
+        async function extractTextFromPDF(file) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+            let text = '';
+            
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const content = await page.getTextContent();
+                text += content.items.map(item => item.str).join(' ') + '\n';
+            }
+            
+            return text;
+        }
+
+        function parseQAPairs(text) {
+            // Enhanced parsing with multiple patterns
+            const lines = text.split('\n').map(line => line.trim()).filter(line => line && line.length > 1);
+            const qaPairs = [];
+            let currentQuestion = '';
+            let currentAnswer = '';
+            let isQuestion = false;
+            let isAnswer = false;
+
+            // Patterns for questions and answers
+            const questionPatterns = [
+                /^Q\d*[.:]?\s*/i,
+                /^\d+[.)]?\s*/,
+                /^Question\s*\d*[.:]?\s*/i,
+                /^Q:\s*/i,
+                /^QUESTION\s*\d*[.:]?\s*/i
+            ];
+
+            const answerPatterns = [
+                /^A\d*[.:]?\s*/i,
+                /^Answer\s*\d*[.:]?\s*/i,
+                /^A:\s*/i,
+                /^ANSWER\s*\d*[.:]?\s*/i,
+                /^Solution\s*[.:]?\s*/i,
+                /^Explanation\s*[.:]?\s*/i
+            ];
+
+            lines.forEach((line, index) => {
+                const isQuestionLine = questionPatterns.some(pattern => pattern.test(line));
+                const isAnswerLine = answerPatterns.some(pattern => pattern.test(line));
+
+                if (isQuestionLine) {
+                    // Save previous Q&A pair
+                    if (currentQuestion && currentAnswer) {
+                        qaPairs.push({
+                            question: cleanText(currentQuestion),
+                            answer: formatAnswer(currentAnswer)
+                        });
+                    }
+                    
+                    // Start new question
+                    currentQuestion = line.replace(/^Q\d*[.:]?\s*|^\d+[.)]?\s*|^Question\s*\d*[.:]?\s*|^Q:\s*|^QUESTION\s*\d*[.:]?\s*/i, '');
+                    currentAnswer = '';
+                    isQuestion = true;
+                    isAnswer = false;
+                } else if (isAnswerLine) {
+                    currentAnswer = line.replace(/^A\d*[.:]?\s*|^Answer\s*\d*[.:]?\s*|^A:\s*|^ANSWER\s*\d*[.:]?\s*|^Solution\s*[.:]?\s*|^Explanation\s*[.:]?\s*/i, '');
+                    isQuestion = false;
+                    isAnswer = true;
+                } else if (isQuestion && currentQuestion) {
+                    currentQuestion += ' ' + line;
+                } else if (isAnswer && line) {
+                    currentAnswer += '\n' + line;
+                } else if (!isQuestionLine && !isAnswerLine && line.length > 10) {
+                    // Auto-detect Q&A based on patterns
+                    if (line.includes('?') && !currentQuestion) {
+                        currentQuestion = line;
+                        isQuestion = true;
+                        isAnswer = false;
+                    } else if (currentQuestion && !currentAnswer) {
+                        currentAnswer = line;
+                        isQuestion = false;
+                        isAnswer = true;
+                    } else if (isAnswer) {
+                        currentAnswer += '\n' + line;
+                    }
+                }
+            });
+
+            // Add the last Q&A pair
+            if (currentQuestion && currentAnswer) {
+                qaPairs.push({
+                    question: cleanText(currentQuestion),
+                    answer: formatAnswer(currentAnswer)
+                });
+            }
+
+            return qaPairs.filter(pair => pair.question.length > 5 && pair.answer.length > 5);
+        }
+
+        function cleanText(text) {
+            return text.replace(/\s+/g, ' ').trim();
+        }
+
+        function formatAnswer(answer) {
+            // Enhanced formatting with multiple improvements
+            let formatted = answer.trim();
+            
+            // Format code blocks
+            formatted = formatted.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code) => {
+                const language = lang || 'text';
+                return `<pre><code class="language-${language}">${code.trim()}</code></pre>`;
+            });
+
+            // Format inline code
+            formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+            // Format bold text
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            formatted = formatted.replace(/__(.*?)__/g, '<strong>$1</strong>');
+
+            // Format italic text
+            formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            formatted = formatted.replace(/_(.*?)_/g, '<em>$1</em>');
+
+            // Format headers
+            formatted = formatted.replace(/^### (.*$)/gm, '<h3>$1</h3>');
+            formatted = formatted.replace(/^## (.*$)/gm, '<h2>$1</h2>');
+            formatted = formatted.replace(/^# (.*$)/gm, '<h1>$1</h1>');
+
+            // Format lists
+            formatted = formatted.replace(/^\* (.+)$/gm, '<li>$1</li>');
+            formatted = formatted.replace(/^- (.+)$/gm, '<li>$1</li>');
+            formatted = formatted.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+
+            // Wrap consecutive list items
+            formatted = formatted.replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>');
+            formatted = formatted.replace(/<\/ul>\s*<ul>/g, '');
+
+            // Format line breaks
+            formatted = formatted.replace(/\n\n/g, '</p><p>');
+            formatted = formatted.replace(/\n/g, '<br>');
+
+            // Wrap in paragraphs
+            if (!formatted.startsWith('<')) {
+                formatted = '<p>' + formatted + '</p>';
+            }
+
+            return formatted;
+        }
+
+        function displayQAPairs(qaPairs) {
+            const qaContainer = document.getElementById('qaCards');
+            const qaStats = document.getElementById('qaStats');
+            
+            qaContainer.innerHTML = '';
+            
+            if (qaPairs.length === 0) {
+                qaContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>No Q&A pairs found</h3>
+                        <p>Try uploading a file with clearer question and answer formatting</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Update stats
+            document.getElementById('totalQuestions').textContent = qaPairs.length;
+            qaStats.style.display = 'flex';
+
+            qaPairs.forEach((pair, index) => {
+                const card = document.createElement('div');
+                card.className = 'qa-card fade-in';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="question-header" onclick="toggleAnswer(${index})">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${pair.question}</div>
+                        <div class="expand-icon" id="icon-${index}">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="answer-content" id="answer-${index}">
+                        <div class="answer-inner">
+                            ${pair.answer}
+                        </div>
+                    </div>
+                `;
+                
+                qaContainer.appendChild(card);
+            });
+
+            // Highlight code blocks
+            setTimeout(() => {
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightAll();
+                }
+            }, 100);
+        }
+
+        function toggleAnswer(index) {
+            const answer = document.getElementById(`answer-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            answer.classList.toggle('expanded');
+            icon.classList.toggle('rotated');
+            
+            if (answer.classList.contains('expanded')) {
+                viewedQuestions.add(index);
+                updateProgress();
+                
+                // Highlight code blocks when answer is expanded
+                setTimeout(() => {
+                    if (typeof Prism !== 'undefined') {
+                        Prism.highlightAll();
+                    }
+                }, 300);
+            }
+        }
+
+        function expandAll() {
+            qaData.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const icon = document.getElementById(`icon-${index}`);
+                
+                if (answer && !answer.classList.contains('expanded')) {
+                    answer.classList.add('expanded');
+                    icon.classList.add('rotated');
+                    viewedQuestions.add(index);
+                }
+            });
+            updateProgress();
+            
+            setTimeout(() => {
+                if (typeof Prism !== 'undefined') {
+                    Prism.highlightAll();
+                }
+            }, 500);
+        }
+
+        function collapseAll() {
+            qaData.forEach((_, index) => {
+                const answer = document.getElementById(`answer-${index}`);
+                const icon = document.getElementById(`icon-${index}`);
+                
+                if (answer && answer.classList.contains('expanded')) {
+                    answer.classList.remove('expanded');
+                    icon.classList.remove('rotated');
+                }
+            });
+        }
+
+        function showRandomQuestion() {
+            if (qaData.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * qaData.length);
+            const card = document.querySelector(`.qa-card:nth-child(${randomIndex + 1})`);
+            
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Highlight the card
+                card.style.borderColor = 'var(--accent)';
+                card.style.boxShadow = '0 0 30px rgba(245, 158, 11, 0.3)';
+                
+                setTimeout(() => {
+                    card.style.borderColor = 'var(--border)';
+                    card.style.boxShadow = 'none';
+                }, 2000);
+                
+                // Auto-expand if not already expanded
+                const answer = document.getElementById(`answer-${randomIndex}`);
+                if (!answer.classList.contains('expanded')) {
+                    toggleAnswer(randomIndex);
+                }
+            }
+        }
+
+        function updateProgress() {
+            if (qaData.length === 0) return;
+            
+            const progress = Math.round((viewedQuestions.size / qaData.length) * 100);
+            document.getElementById('studyProgress').textContent = `${progress}%`;
+        }
+
+        function startTimer() {
+            setInterval(() => {
+                const elapsed = Math.floor((Date.now() - studyStartTime) / 60000);
+                document.getElementById('timeSpent').textContent = `${elapsed}m`;
+            }, 60000);
+        }
+
+        function showProgress() {
+            document.getElementById('progressContainer').style.display = 'block';
+        }
+
+        function hideProgress() {
+            setTimeout(() => {
+                document.getElementById('progressContainer').style.display = 'none';
+            }, 1000);
+        }
+
+        function updateProgress(percent, text) {
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressText').textContent = text;
+        }
+
+        function showSuccess(message) {
+            const uploadContainer = document.getElementById('uploadContainer');
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success-message';
+            successDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            
+            uploadContainer.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 5000);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'e':
+                        e.preventDefault();
+                        expandAll();
+                        break;
+                    case 'c':
+                        e.preventDefault();
+                        collapseAll();
+                        break;
+                    case 'r':
+                        e.preventDefault();
+                        showRandomQuestion();
+                        break;
+                }
+            }
+        });
+
+        // Auto-save study progress
+        function saveProgress() {
+            const progressData = {
+                viewedQuestions: Array.from(viewedQuestions),
+                studyTime: Date.now() - studyStartTime,
+                totalQuestions: qaData.length
+            };
+            // Note: Using memory storage instead of localStorage for Claude.ai compatibility
+            window.studyProgress = progressData;
+        }
+
+        // Save progress periodically
+        setInterval(saveProgress, 30000);
+
+        // Search functionality
+        function addSearchFeature() {
+            const searchContainer = document.createElement('div');
+            searchContainer.innerHTML = `
+                <div style="max-width: 800px; margin: 0 auto 2rem; padding: 0 2rem;">
+                    <div style="position: relative;">
+                        <input type="text" id="searchInput" placeholder="Search questions and answers..." 
+                               style="width: 100%; padding: 1rem 1rem 1rem 3rem; border: 2px solid var(--border); 
+                                      border-radius: 50px; background: var(--surface); color: var(--text); 
+                                      font-size: 1rem; transition: all 0.3s ease;">
+                        <i class="fas fa-search" style="position: absolute; left: 1rem; top: 50%; 
+                           transform: translateY(-50%); color: var(--text-muted);"></i>
+                    </div>
+                </div>
+            `;
+            
+            const qaContainer = document.getElementById('qaContainer');
+            qaContainer.insertBefore(searchContainer, qaContainer.firstChild);
+            
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.qa-card');
+                
+                cards.forEach((card, index) => {
+                    const question = qaData[index].question.toLowerCase();
+                    const answer = qaData[index].answer.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        card.classList.add('fade-in');
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Add search when Q&A pairs are loaded
+        const originalDisplayQAPairs = displayQAPairs;
+        displayQAPairs = function(qaPairs) {
+            originalDisplayQAPairs(qaPairs);
+            if (qaPairs.length > 0) {
+                setTimeout(addSearchFeature, 500);
+            }
+        };
+
+        // Add study mode features
+        function addStudyModes() {
+            const studyModeContainer = document.createElement('div');
+            studyModeContainer.innerHTML = `
+                <div style="max-width: 800px; margin: 0 auto 2rem; padding: 0 2rem;">
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="startQuizMode()" style="padding: 0.75rem 1.5rem; background: var(--accent); 
+                                color: white; border: none; border-radius: 25px; cursor: pointer; 
+                                transition: all 0.3s ease; font-weight: 600;">
+                            <i class="fas fa-brain"></i> Quiz Mode
+                        </button>
+                        <button onclick="startFlashcardMode()" style="padding: 0.75rem 1.5rem; 
+                                background: var(--secondary); color: white; border: none; border-radius: 25px; 
+                                cursor: pointer; transition: all 0.3s ease; font-weight: 600;">
+                            <i class="fas fa-layer-group"></i> Flashcard Mode
+                        </button>
+                        <button onclick="exportNotes()" style="padding: 0.75rem 1.5rem; 
+                                background: var(--success); color: white; border: none; border-radius: 25px; 
+                                cursor: pointer; transition: all 0.3s ease; font-weight: 600;">
+                            <i class="fas fa-download"></i> Export Notes
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            const qaStats = document.getElementById('qaStats');
+            qaStats.parentNode.insertBefore(studyModeContainer, qaStats.nextSibling);
+        }
+
+        function startQuizMode() {
+            alert('Quiz Mode: Coming soon! This will test your knowledge with randomized questions.');
+        }
+
+        function startFlashcardMode() {
+            alert('Flashcard Mode: Coming soon! This will show questions as flashcards for quick review.');
+        }
+
+        function exportNotes() {
+            if (qaData.length === 0) return;
+            
+            let content = 'StudyMaster Pro - Exported Notes\n';
+            content += '================================\n\n';
+            
+            qaData.forEach((pair, index) => {
+                content += `Question ${index + 1}: ${pair.question}\n\n`;
+                content += `Answer: ${pair.answer.replace(/<[^>]*>/g, '')}\n\n`;
+                content += '---\n\n';
+            });
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'study-notes.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Enhanced display function to include study modes
+        const originalDisplayQAPairsWithModes = displayQAPairs;
+        displayQAPairs = function(qaPairs) {
+            originalDisplayQAPairsWithModes(qaPairs);
+            if (qaPairs.length > 3) {
+                setTimeout(addStudyModes, 800);
+            }
+        };

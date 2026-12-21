@@ -1,0 +1,17 @@
+Q1. What is artificial intelligence?
+A1. Artificial Intelligence (AI) is a branch of computer science that aims to create intelligent machines that work and react like humans.
+
+Q2. What are the main types of machine learning?
+A2. The main types of machine learning are:
+- Supervised Learning
+- Unsupervised Learning
+- Reinforcement Learning
+
+Q3. What is deep learning?
+A3. Deep learning is a subset of machine learning that uses neural networks with multiple layers to model and understand complex patterns in data.
+
+Question 4: What is the difference between AI and ML?
+Answer 4: AI is the broader concept of machines being able to carry out tasks in a way that we would consider "smart", while Machine Learning is a current application of AI based on the idea that we should be able to give machines access to data and let them learn for themselves.
+
+5. What is a neural network?
+Solution: A neural network is a series of algorithms that attempts to recognize underlying relationships in a set of data through a process that mimics the way the human brain operates. 
