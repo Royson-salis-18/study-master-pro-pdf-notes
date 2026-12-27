@@ -2,6 +2,13 @@
 
 An interactive browser-based study tool that parses **PDF** and **TXT** question-and-answer notes into expandable, searchable, syntax-highlighted study cards with progress tracking and keyboard shortcuts.
 
+
+## Real-World Application & Why It Exists
+
+Students revising from 100-page lecture PDFs and Q&A sheets struggle with passive reading and cannot quickly search or quiz themselves.
+
+- **Problem solved**: Converts static PDF/TXT notes into interactive, searchable, syntax-highlighted Q&A flashcards with progress tracking.
+
 ---
 
 ## Preview
